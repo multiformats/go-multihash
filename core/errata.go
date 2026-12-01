@@ -27,8 +27,11 @@ type doubleSha256 struct {
 }
 
 func (x doubleSha256) Sum(digest []byte) []byte {
-	digest = x.Hash.Sum(digest)
+	// Per the hash.Hash contract, Sum appends the digest to b and returns the
+	// resulting slice, without otherwise altering the hash state or mixing b
+	// into the computation. Hash the inner sum on its own, then append.
+	inner := x.Hash.Sum(nil)
 	h2 := sha256.New()
-	h2.Write(digest)
-	return h2.Sum(digest[0:0])
+	h2.Write(inner)
+	return h2.Sum(digest)
 }
