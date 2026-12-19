@@ -19,7 +19,7 @@ func (x *identityMultihash) Size() int {
 }
 
 func (x *identityMultihash) Sum(digest []byte) []byte {
-	return x.Bytes()
+	return append(digest, x.Bytes()...)
 }
 
 type doubleSha256 struct {
